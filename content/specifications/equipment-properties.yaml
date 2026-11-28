@@ -2280,124 +2280,124 @@ groups:
   levels:
   - level: 1
     effect_id: 1
-    effect: Защита спины +0.075%
+    effect: Защита спины +0.13%
   - level: 2
     effect_id: 2
-    effect: Защита спины +0.15%
+    effect: Защита спины +0.26%
   - level: 3
     effect_id: 3
-    effect: Защита спины +0.225%
+    effect: Защита спины +0.39%
   - level: 4
     effect_id: 4
-    effect: Защита спины +0.3%
+    effect: Защита спины +0.52%
   - level: 5
     effect_id: 5
-    effect: Защита спины +0.375%
+    effect: Защита спины +0.65%
   - level: 6
     effect_id: 6
-    effect: Защита спины +0.45%
+    effect: Защита спины +0.78%
   - level: 7
     effect_id: 7
-    effect: Защита спины +0.525%
+    effect: Защита спины +0.91%
   - level: 8
     effect_id: 8
-    effect: Защита спины +0.6%
+    effect: Защита спины +1.04%
   - level: 9
     effect_id: 9
-    effect: Защита спины +0.675%
+    effect: Защита спины +1.17%
   - level: 10
     effect_id: 10
-    effect: Защита спины +0.75%
+    effect: Защита спины +1.3%
   - level: 11
     effect_id: 11
-    effect: Защита спины +0.825%
+    effect: Защита спины +1.43%
   - level: 12
     effect_id: 12
-    effect: Защита спины +0.9%
+    effect: Защита спины +1.56%
   - level: 13
     effect_id: 13
-    effect: Защита спины +0.975%
+    effect: Защита спины +1.69%
   - level: 14
     effect_id: 14
-    effect: Защита спины +1.05%
+    effect: Защита спины +1.82%
   - level: 15
     effect_id: 15
-    effect: Защита спины +1.125%
+    effect: Защита спины +1.95%
   - level: 16
     effect_id: 16
-    effect: Защита спины +1.2%
+    effect: Защита спины +2.08%
   - level: 17
     effect_id: 17
-    effect: Защита спины +1.275%
+    effect: Защита спины +2.21%
   - level: 18
     effect_id: 18
-    effect: Защита спины +1.35%
+    effect: Защита спины +2.34%
   - level: 19
     effect_id: 19
-    effect: Защита спины +1.425%
+    effect: Защита спины +2.47%
   - level: 20
     effect_id: 20
-    effect: Защита спины +1.5%
+    effect: Защита спины +2.6%
   - level: 21
     effect_id: 21
-    effect: Защита спины +1.575%
+    effect: Защита спины +2.73%
   - level: 22
     effect_id: 22
-    effect: Защита спины +1.65%
+    effect: Защита спины +2.86%
   - level: 23
     effect_id: 23
-    effect: Защита спины +1.725%
+    effect: Защита спины +2.99%
   - level: 24
     effect_id: 24
-    effect: Защита спины +1.8%
+    effect: Защита спины +3.12%
   - level: 25
     effect_id: 25
-    effect: Защита спины +1.875%
+    effect: Защита спины +3.25%
   - level: 26
     effect_id: 26
-    effect: Защита спины +1.95%
+    effect: Защита спины +3.38%
   - level: 27
     effect_id: 27
-    effect: Защита спины +2.025%
+    effect: Защита спины +3.51%
   - level: 28
     effect_id: 28
-    effect: Защита спины +2.1%
+    effect: Защита спины +3.64%
   - level: 29
     effect_id: 29
-    effect: Защита спины +2.175%
+    effect: Защита спины +3.77%
   - level: 30
     effect_id: 30
-    effect: Защита спины +2.25%
+    effect: Защита спины +3.9%
   - level: 31
     effect_id: 31
-    effect: Защита спины +2.325%
+    effect: Защита спины +4.03%
   - level: 32
     effect_id: 32
-    effect: Защита спины +2.4%
+    effect: Защита спины +4.16%
   - level: 33
     effect_id: 33
-    effect: Защита спины +2.475%
+    effect: Защита спины +4.29%
   - level: 34
     effect_id: 34
-    effect: Защита спины +2.55%
+    effect: Защита спины +4.42%
   - level: 35
     effect_id: 35
-    effect: Защита спины +2.625%
+    effect: Защита спины +4.55%
   - level: 36
     effect_id: 36
-    effect: Защита спины +2.7%
+    effect: Защита спины +4.68%
   - level: 37
     effect_id: 37
-    effect: Защита спины +2.775%
+    effect: Защита спины +4.81%
   - level: 38
     effect_id: 38
-    effect: Защита спины +2.85%
+    effect: Защита спины +4.94%
   - level: 39
     effect_id: 39
-    effect: Защита спины +2.925%
+    effect: Защита спины +5.07%
   - level: 40
     effect_id: 40
-    effect: Защита спины +3%
+    effect: Защита спины +5.2%
 - name: Перезарядка
   levels:
   - level: 1
@@ -2524,124 +2524,124 @@ groups:
   levels:
   - level: 1
     effect_id: 41
-    effect: Урон по спине +0.075%
+    effect: Урон по спине +0.1%
   - level: 2
     effect_id: 42
-    effect: Урон по спине +0.15%
+    effect: Урон по спине +0.2%
   - level: 3
     effect_id: 43
-    effect: Урон по спине +0.225%
+    effect: Урон по спине +0.3%
   - level: 4
     effect_id: 44
-    effect: Урон по спине +0.3%
+    effect: Урон по спине +0.4%
   - level: 5
     effect_id: 45
-    effect: Урон по спине +0.375%
+    effect: Урон по спине +0.5%
   - level: 6
     effect_id: 46
-    effect: Урон по спине +0.45%
+    effect: Урон по спине +0.6%
   - level: 7
     effect_id: 47
-    effect: Урон по спине +0.525%
+    effect: Урон по спине +0.7%
   - level: 8
     effect_id: 48
-    effect: Урон по спине +0.6%
+    effect: Урон по спине +0.8%
   - level: 9
     effect_id: 49
-    effect: Урон по спине +0.675%
+    effect: Урон по спине +0.9%
   - level: 10
     effect_id: 50
-    effect: Урон по спине +0.75%
+    effect: Урон по спине +1%
   - level: 11
     effect_id: 51
-    effect: Урон по спине +0.825%
+    effect: Урон по спине +1.1%
   - level: 12
     effect_id: 52
-    effect: Урон по спине +0.9%
+    effect: Урон по спине +1.2%
   - level: 13
     effect_id: 53
-    effect: Урон по спине +0.975%
+    effect: Урон по спине +1.3%
   - level: 14
     effect_id: 54
-    effect: Урон по спине +1.05%
+    effect: Урон по спине +1.4%
   - level: 15
     effect_id: 55
-    effect: Урон по спине +1.125%
+    effect: Урон по спине +1.5%
   - level: 16
     effect_id: 56
-    effect: Урон по спине +1.2%
+    effect: Урон по спине +1.6%
   - level: 17
     effect_id: 57
-    effect: Урон по спине +1.275%
+    effect: Урон по спине +1.7%
   - level: 18
     effect_id: 58
-    effect: Урон по спине +1.35%
+    effect: Урон по спине +1.8%
   - level: 19
     effect_id: 59
-    effect: Урон по спине +1.425%
+    effect: Урон по спине +1.9%
   - level: 20
     effect_id: 60
-    effect: Урон по спине +1.5%
+    effect: Урон по спине +2%
   - level: 21
     effect_id: 61
-    effect: Урон по спине +1.575%
+    effect: Урон по спине +2.1%
   - level: 22
     effect_id: 62
-    effect: Урон по спине +1.65%
+    effect: Урон по спине +2.2%
   - level: 23
     effect_id: 63
-    effect: Урон по спине +1.725%
+    effect: Урон по спине +2.3%
   - level: 24
     effect_id: 64
-    effect: Урон по спине +1.8%
+    effect: Урон по спине +2.4%
   - level: 25
     effect_id: 65
-    effect: Урон по спине +1.875%
+    effect: Урон по спине +2.5%
   - level: 26
     effect_id: 66
-    effect: Урон по спине +1.95%
+    effect: Урон по спине +2.6%
   - level: 27
     effect_id: 67
-    effect: Урон по спине +2.025%
+    effect: Урон по спине +2.7%
   - level: 28
     effect_id: 68
-    effect: Урон по спине +2.1%
+    effect: Урон по спине +2.8%
   - level: 29
     effect_id: 69
-    effect: Урон по спине +2.175%
+    effect: Урон по спине +2.9%
   - level: 30
     effect_id: 70
-    effect: Урон по спине +2.25%
+    effect: Урон по спине +3%
   - level: 31
     effect_id: 71
-    effect: Урон по спине +2.325%
+    effect: Урон по спине +3.1%
   - level: 32
     effect_id: 72
-    effect: Урон по спине +2.4%
+    effect: Урон по спине +3.2%
   - level: 33
     effect_id: 73
-    effect: Урон по спине +2.475%
+    effect: Урон по спине +3.3%
   - level: 34
     effect_id: 74
-    effect: Урон по спине +2.55%
+    effect: Урон по спине +3.4%
   - level: 35
     effect_id: 75
-    effect: Урон по спине +2.625%
+    effect: Урон по спине +3.5%
   - level: 36
     effect_id: 76
-    effect: Урон по спине +2.7%
+    effect: Урон по спине +3.6%
   - level: 37
     effect_id: 77
-    effect: Урон по спине +2.775%
+    effect: Урон по спине +3.7%
   - level: 38
     effect_id: 78
-    effect: Урон по спине +2.85%
+    effect: Урон по спине +3.8%
   - level: 39
     effect_id: 79
-    effect: Урон по спине +2.925%
+    effect: Урон по спине +3.9%
   - level: 40
     effect_id: 80
-    effect: Урон по спине +3%
+    effect: Урон по спине +4%
 - name: Покров
   levels:
   - level: 1

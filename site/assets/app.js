@@ -1733,7 +1733,7 @@ function renderSibylUpgradeCosts(costs) {
   const columns = [
     ["character_level", "Уровень персонажа"],
     ["closed_cards", "Закрытая карта"], ["gold", "Золото"],
-    ["knack", "Сноровка"], ["book_fragments", "Обрывки утерянных книг"],
+    ["book_fragments", "Обрывки утерянных книг"],
   ];
   const table = createEnchantTable("Требования к уровню персонажа и затраты на улучшение карты", ["Уровень карты", ...columns.map(([, label]) => label)]);
   const body = table.createTBody();

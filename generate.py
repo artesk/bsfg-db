@@ -11,6 +11,7 @@ import re
 from datetime import date
 from pathlib import Path
 from typing import Any
+from urllib.parse import quote
 
 import yaml
 
@@ -25,6 +26,9 @@ CLIENT_RELEASE_PATTERN = re.compile(r"\d{4}\.\d{2}\.\d{2}\.\d{6}")
 ENCHANTMENT_PAGES = ("enchant-skills", "enchant-weapon")
 TALENT_SLUGS = {"strength", "dexterity", "durability", "intellect", "wisdom", "spirit"}
 TEXT_GUIDES = ("forpost", "dream-amulet", "condemned-island", "daily-quests", "food")
+OFFICIAL_PROGRESSION_PAGES = (
+    "military-tokens", "race-bonuses", "heroism", "rankings", "weekly-bonuses", "grandmaster-skill",
+)
 PROGRESSION_PAGES = {
     "banners": "item_id",
     "dragon-relics": "item_id",
@@ -34,6 +38,7 @@ PROGRESSION_PAGES = {
     "sibyl-cards": None,
     "artifacts": None,
     "guild-skills": None,
+    **dict.fromkeys(OFFICIAL_PROGRESSION_PAGES),
 }
 SERVICE_SLOTS = {"critical-power", "critical-chance", "attack", "speed"}
 TROPHY_KINDS = {"base", "combined", "relic"}
@@ -415,9 +420,21 @@ def validate_sibyl_parameters(group: dict[str, Any], path: Path, location: str) 
 def load_progression(content: Path, page: str) -> dict[str, Any]:
     path = content / "specifications" / f"{page}.yaml"
     data = require_mapping(load_yaml(path), path, page)
-    release = require_string(data, "client_release", path, page)
-    if not CLIENT_RELEASE_PATTERN.fullmatch(release):
-        fail(path, "client_release", "ожидался номер релиза клиента")
+    if page in OFFICIAL_PROGRESSION_PAGES:
+        sources = require_list(data.get("sources"), path, "sources")
+        if not sources:
+            fail(path, "sources", "нужна хотя бы одна ссылка на официальный справочник")
+        for index, value in enumerate(sources):
+            location = f"sources[{index}]"
+            source = require_mapping(value, path, location)
+            require_string(source, "label", path, location)
+            url = require_string(source, "url", path, location)
+            if not re.fullmatch(r"https://db\.bsfg\.online/spec/[a-z_-]+", url):
+                fail(path, f"{location}.url", "ожидалась ссылка на раздел характеристик официальной базы")
+    else:
+        release = require_string(data, "client_release", path, page)
+        if not CLIENT_RELEASE_PATTERN.fullmatch(release):
+            fail(path, "client_release", "ожидался номер релиза клиента")
     groups = require_list(data.get("groups"), path, "groups")
     if not groups:
         fail(path, "groups", "нужна хотя бы одна группа")
@@ -946,10 +963,48 @@ def load_news(content: Path) -> dict[str, Any]:
             link = require_mapping(link_value, path, link_path)
             require_string(link, "label", path, link_path)
             href = require_string(link, "href", path, link_path)
-            if not re.fullmatch(r"#/[a-z0-9/-]+", href):
+            if href != "#/" and not re.fullmatch(r"#/[a-z0-9/-]+", href):
                 fail(path, f"{link_path}.href", "ожидалась ссылка на раздел сайта, например #/specifications/sibyl-cards")
     entries.sort(key=lambda entry: entry["date"], reverse=True)
     return data
+
+
+def search_index(documents, gear, collections, pit_jewelry, world_map) -> list[list[str]]:
+    """Compact rows for global search: name, context, hash path, optional item ID."""
+    rows = []
+    for slug, document in documents:
+        profession = document["profession"]
+        path = f"/professions/{slug}"
+        rows.append([profession["title"], "Профессия", path])
+        names = dict.fromkeys(
+            row["name"] for section in profession["sections"] for row in section["entries"]
+        )
+        for name in names:
+            rows.append([name, "Умение · " + profession["title"], path + "?q=" + quote(name)])
+    for page, data in gear.items():
+        label = "Оружие" if page == "weapons" else "Экипировка"
+        for item in data["items"]:
+            item_id = str(item["id"])
+            rank = item.get("rank") or ""
+            caption = " · ".join(filter(None, [label, item.get("label"), rank, "ID " + item_id]))
+            path = f"/items/{page}/{item['category']}?id={item_id}&rank={rank}"
+            rows.append([item["name"], caption, path, item_id])
+    for rank in (pit_jewelry or {}).get("ranks", []):
+        for boss in rank["bosses"]:
+            for item in boss["items"]:
+                item_id = str(item["item_id"])
+                caption = f"Бижутерия · {rank['rank']} · ID {item_id}"
+                path = f"/items/pit-boss-jewelry?id={item_id}&rank={rank['rank']}&variant={item['variant']}"
+                rows.append([item["name"], caption, path, item_id])
+    for collection in collections["collections"]:
+        name = collection["name"]
+        rows.append([name, "Коллекция", "/collections?q=" + quote(name)])
+    for layer in (world_map or {}).get("layers", []):
+        for point in layer["markers"]:
+            if point.get("name"):
+                path = "/map?q=" + quote(point["name"]) + "&marker=" + quote(str(point["id"]))
+                rows.append([point["name"], "Карта · " + layer["title"], path])
+    return rows
 
 
 def build(content: Path, output: Path) -> tuple[int, int]:
@@ -1079,6 +1134,7 @@ def build(content: Path, output: Path) -> tuple[int, int]:
     else:
         map_output.unlink(missing_ok=True)
     write_json(output / "news.json", news)
+    write_json(output / "search.json", search_index(documents, gear, collections, pit_jewelry, world_map))
     for slug, guide in guides.items():
         write_json(output / "guides" / f"{slug}.json", guide)
     return len(catalog), total_records

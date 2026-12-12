@@ -74,6 +74,32 @@ const PROGRESSION_PAGES = new Map([
   ["/specifications/military-service", {
     title: "Награды и медали за военную службу", intro: "Распределите лычки или откройте таблицу эффектов.", label: "Эффект", level: "Уровень",
   }],
+  ["/specifications/military-tokens", {
+    title: "Жетоны за военную службу", label: "Жетон", level: "Уровень",
+    intro: "Бонусы жетонов разведчика, стратега, дозорного и командира с 1-го по 20-й уровень.",
+    related: ["#/specifications/banners", "Знамя драконоборца"],
+  }],
+  ["/specifications/race-bonuses", {
+    title: "Бонусы рас", label: "Раса",
+    intro: "Постоянные характеристики и усиления, которые срабатывают при определённых условиях.",
+    catalog: {heading: "Расовые эффекты", all: "Все расы"},
+  }],
+  ["/specifications/heroism", {
+    title: "Геройство", intro: "Бонусы статуса «Элита» для сильнейшего представителя профессии.",
+  }],
+  ["/specifications/rankings", {
+    title: "Рейтинги", label: "Рейтинг", level: "Место",
+    intro: "Усиления за места в абсолютном рейтинге, рейтинге гильдий и двух рейтингах Олимпиады.",
+  }],
+  ["/specifications/weekly-bonuses", {
+    title: "Бонусы недель", label: "Неделя",
+    intro: "Как недели влияют на задания, охоту, гильдии и осады.",
+    catalog: {heading: "Эффекты недель", all: "Все недели"},
+  }],
+  ["/specifications/grandmaster-skill", {
+    title: "Навык грандмастера", level: "Уровень",
+    intro: "Навык увеличивает максимальный запас здоровья и боевого духа и позволяет носить экипировку качества «Легенда» (LEG).",
+  }],
 ]);
 const MILITARY_PATH = "/specifications/military-service";
 const EQUIPMENT_CATEGORIES = {
@@ -133,7 +159,6 @@ const MILITARY_SLOTS = [
 ];
 
 const app = document.querySelector("#app");
-const siteLinks = document.querySelectorAll(".site-nav a");
 const enchantData = new Map();
 const gearData = new Map();
 let archiveIndex;
@@ -147,10 +172,8 @@ let renderedPath;
 let scrollTimer;
 const navigation = document.querySelector(".site-nav");
 const navToggle = document.querySelector("#nav-toggle");
-const headerSearch = document.querySelector("#header-search");
 const navMaps = document.querySelector(".nav-maps");
 const mobileNavigation = matchMedia("(max-width: 1100px)");
-const PAGE_SEARCH = 'input[type="search"]';
 
 function viewState(key) {
   if (!viewStates.has(key)) {
@@ -162,6 +185,7 @@ function viewState(key) {
 }
 
 function rememberView(key, values) {
+  if (location.hash.includes("?") && ("query" in values || "parameters" in values)) return;
   const state = Object.assign(viewState(key), values);
   try { sessionStorage.setItem("bsfg-view:" + key, JSON.stringify(state)); } catch { /* Navigation also works without storage. */ }
 }
@@ -206,12 +230,6 @@ mobileNavigation.addEventListener("change", () => {
   const focusedLink = navigation.contains(document.activeElement);
   closeNavigation(focusedLink && mobileNavigation.matches);
   if (focusedLink && mobileNavigation.matches) navToggle.focus();
-});
-headerSearch.addEventListener("click", () => {
-  closeNavigation();
-  const search = app.querySelector(PAGE_SEARCH);
-  search?.focus({preventScroll: true});
-  search?.scrollIntoView({block: "center"});
 });
 if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 addEventListener("scroll", () => {
@@ -548,14 +566,15 @@ function renderSkills(grouped, query) {
 
   grouped.forEach(({ name, rows, sectionTitle }, index) => {
     const details = el("details", "skill-card");
-    details.open = Boolean(query) || index === 0;
+    details.open = query ? grouped.length === 1 : index === 0;
     const summary = el("summary", "skill-summary");
     const iconValue = rows.find((row) => row.icon)?.icon || "";
     const icon = renderIcon(localIconUrl(iconValue), name, "skill-icon");
     const heading = el("span", "skill-summary-heading");
     heading.append(el("strong", "skill-heading", name));
     if (sectionTitle) heading.append(el("small", "skill-section-label", sectionTitle));
-    summary.append(icon, heading, el("span", "disclosure", "+"));
+    const badge = el("span", "ux-level");
+    summary.append(icon, heading, badge, el("span", "disclosure", "⌄"));
     details.append(summary);
 
     const content = el("div", "skill-content");
@@ -563,6 +582,7 @@ function renderSkills(grouped, query) {
     for (const branchRows of branches) branchRows.sort((a, b) => Number(a.level) - Number(b.level));
     const levels = [...new Set(rows.map((row) => row.level))].sort((a, b) => Number(a) - Number(b));
     const { panel, setLevel } = renderLevelSwitcher(levels, name, (level) => {
+      badge.textContent = "Ур. " + level;
       const selected = branches.map((branchRows) => branchRows.findLast((row) =>
         Number(row.level) <= Number(level)
       ) || branchRows[0]);
@@ -955,7 +975,7 @@ function renderCollectionCard(collection, variant, alternatives, items, characte
     }
     card.append(details);
   }
-  return card;
+  return compactCollection(card, searching);
 }
 
 function renderEquipment(path, catalog, category, data) {
@@ -978,7 +998,10 @@ function renderEquipment(path, catalog, category, data) {
     if (item.category === category && !memberIds.has(item.id)) entries.push([{items: [item]}]);
   }
   const ranks = ["BA", "EX", "EL", "MA", "GM", "LEG", ""];
+  const isWeapon = path === "/items/weapons";
+  const attackStat = ["rod", "rod-symbol", "stick"].includes(category) ? "mAttack" : "pAttack";
   entries.sort(([a], [b]) => ranks.indexOf(a.items[0].rank) - ranks.indexOf(b.items[0].rank)
+    || (isWeapon && (b.items[0].stats?.[attackStat] ?? 0) - (a.items[0].stats?.[attackStat] ?? 0))
     || a.items[0].name.localeCompare(b.items[0].name, "ru") || a.items[0].id - b.items[0].id);
   const rank = document.querySelector("#equipment-rank");
   const present = new Set(entries.map(([entry]) => entry.items[0].rank));
@@ -990,12 +1013,18 @@ function renderEquipment(path, catalog, category, data) {
   search.value = saved.query || "";
   if (saved.rank !== undefined) rank.value = present.has(saved.rank) ? saved.rank : "all";
   else if (present.has("BA")) rank.value = "BA";
-  let preferredRank = saved.rank ?? rank.value;
+  const target = new URLSearchParams(location.hash.split("?")[1]);
+  if (target.has("id")) {
+    search.value = target.get("id");
+    rank.value = present.has(target.get("rank")) ? target.get("rank") : "all";
+  }
+  let preferredRank = target.has("id") ? rank.value : saved.rank ?? rank.value;
 
   const results = document.querySelector("#equipment-results");
   const counter = document.querySelector("#equipment-count");
   const categoryKey = path + "/" + category;
   const selectedParameters = new Set(viewState(categoryKey).parameters || []);
+  if (target.has("id")) selectedParameters.clear();
   const parameters = ["talismans", "jewelry"].includes(category)
     ? new Map(entries.flatMap(variants => variants.flatMap(variant =>
       variant.items.map(item => [item.id, equipmentParameters(item)]))))
@@ -1008,13 +1037,14 @@ function renderEquipment(path, catalog, category, data) {
       const match = variants.find(variant => variant.items.some(item =>
         (normalize(item.name + " " + (item.label || "")).includes(query) || String(item.id) === query)
         && (!selectedParameters.size || [...selectedParameters].some(parameter => parameters.get(item.id).has(parameter)))));
-      if (match) matches.push(renderEquipmentPreview(variants, match, dialog, catalog.previewStats));
+      if (match) matches.push({variants,match});
     }
-    results.replaceChildren(...matches);
+    uxGearResults({ results, matches, query, data, path, catalog, category, dialog, rank, selectedParameters });
     counter.textContent = matches.length ? "Показано " + matches.length : "Совпадений нет.";
     rememberView(path, {query: search.value, rank: preferredRank});
     rememberView(categoryKey, {parameters: [...selectedParameters]});
   };
+  uxGearSwitch(refresh);
   search.addEventListener("input", refresh);
   rank.addEventListener("change", () => {
     preferredRank = rank.value;
@@ -1199,7 +1229,8 @@ function renderEquipmentPreview(variants, entry, dialog, statKeys) {
   const updatePreview = (variant) => {
     active = variant;
     const item = variant.items[0];
-    subtitle.textContent = (variant.set ? ["Комплект", item.label] : [item.slot, item.label, "ID " + item.id])
+    const showId = document.querySelector("#equipment-search").value === String(item.id);
+    subtitle.textContent = (variant.set ? ["Комплект", item.label] : [item.slot, item.label, showId ? "ID " + item.id : ""])
       .filter(Boolean).join(" · ");
     icons.replaceChildren(...variant.items.map(piece => {
       const icon = el("li");
@@ -1571,13 +1602,37 @@ function renderProgressionPage(path, page, data) {
   document.querySelector("#progression-heading").textContent = page.title;
   document.querySelector("#progression-crumb").textContent = page.title;
   document.querySelector("#progression-intro").textContent = page.intro;
-  document.querySelector("#progression-release").textContent = data.client_release;
-  document.querySelector("#progression-group-label").textContent = page.label;
+  const release = document.querySelector("#progression-release");
+  const source = release.parentElement;
+  if (data.sources) {
+    source.replaceChildren("Официальная база BSFG · ");
+    for (const [index, reference] of data.sources.entries()) {
+      if (index) source.append(" · ");
+      const link = el("a", "", reference.label);
+      link.href = reference.url;
+      source.append(link);
+    }
+  } else {
+    release.textContent = data.client_release;
+  }
+  if (page.related) {
+    const [href, label] = page.related;
+    const link = el("a", "", label);
+    link.href = href;
+    const related = el("p");
+    related.append(link);
+    document.querySelector("#progression-intro").after(related);
+  }
+  if (page.label) {
+    document.querySelector("#progression-group-label").textContent = page.label;
+  } else {
+    document.querySelector("#progression-toolbar").hidden = true;
+  }
   const military = path === MILITARY_PATH;
   if (military) renderMilitaryCalculator(data);
   if (data.upgrade_costs) {
-    document.querySelector("#progression-calculator").after(renderSibylUpgradeCosts(data.upgrade_costs));
-    document.querySelector("#progression-release").parentElement.prepend("Общие описания карт. ");
+    document.querySelector("#progression-calculator").after(uxCosts(data.upgrade_costs));
+    source.prepend("Общие описания карт. ");
     if (data.groups.some(group => group.parameters?.verification === "required")) {
       document.querySelector("#progression-table-heading").after(el("p", "sibyl-verification-note",
         "Данные в таблицах характеристик требуют верификации."));
@@ -1599,8 +1654,7 @@ function renderProgressionPage(path, page, data) {
   if (page.archiveSource) {
     const link = el("a", "", "слепка от 27 марта 2025 года");
     link.href = page.archiveSource;
-    document.querySelector("#progression-release").parentElement.append(
-      ". Числовые бонусы взяты из ", link, ".");
+    source.append(". Числовые бонусы взяты из ", link, ".");
   }
   const {catalog} = page;
   if (catalog) {
@@ -1647,8 +1701,9 @@ function renderProgressionPage(path, page, data) {
     const heading = el("header", "progression-card-heading");
     if (group.icon) heading.append(renderIcon(localIconUrl(group.icon), group.name, "branch-icon"));
     heading.append(el("h3", "", label));
-    const showLevel = !page.kinds || group.kind === "combined";
-    const columns = showLevel ? [page.level, page.effect || "Эффект"] : [page.effect];
+    const showLevel = page.level && (!page.kinds || group.kind === "combined");
+    const effectLabel = page.effect || "Эффект";
+    const columns = showLevel ? [page.level, effectLabel] : [effectLabel];
     const showBuilding = group.levels.some(row => row.building_level);
     if (showBuilding) columns.splice(1, 0, "Уровень строения");
     if (showId) columns.push("ID");
@@ -1768,7 +1823,8 @@ function renderProgressionCatalogCard(group, expandParameters = false) {
     meta.append(el("span", "", levelRange), el("span", "", "ID карты " + group.closed_item_id));
     title.append(meta);
   }
-  heading.append(renderIcon(localIconUrl(group.icon), group.name, "branch-icon"), title);
+  if (group.icon) heading.append(renderIcon(localIconUrl(group.icon), group.name, "branch-icon"));
+  heading.append(title);
   card.append(heading);
 
   if (group.levels.every(row => row.effect === first.effect)) {
@@ -1940,6 +1996,13 @@ function renderPitJewelry(data) {
     boss.items.map(item => [item, equipmentParameters({...item, stats: {mDefense: item.magic_defense}})]))));
   let activeRank = data.ranks.find(rank => rank.rank === saved.rank) || data.ranks[0];
   let activeVariant = saved.variant;
+  const target = new URLSearchParams(location.hash.split("?")[1]);
+  if (target.has("id")) {
+    activeRank = data.ranks.find(row => row.rank === target.get("rank")) || activeRank;
+    activeVariant = target.get("variant");
+    search.value = target.get("id");
+    selectedParameters.clear();
+  }
 
   const refresh = () => {
     const query = normalize(search.value.trim());
@@ -2125,11 +2188,10 @@ async function route() {
   clearTimeout(scrollTimer);
   renderedPath = undefined;
   closeNavigation();
-  headerSearch.hidden = true;
   disposeMap?.();
   disposeMap = undefined;
-  const path = location.hash.slice(1).replace(/\/+$/, "") || "/";
-  const savedScroll = Math.max(0, Number(viewState(path).scrollY) || 0);
+  const path = location.hash.slice(1).split("?")[0].replace(/\/+$/, "") || "/";
+  const savedScroll = location.hash.includes("?") ? 0 : Math.max(0, Number(viewState(path).scrollY) || 0);
   const profession = path.match(/^\/(?:profession|professions)\/([^/?#]+)$/);
   const isProfessionSection = path === "/professions" || profession !== null;
   const enchantPage = ENCHANT_PAGES.get(path);
@@ -2139,25 +2201,12 @@ async function route() {
   const catalog = GEAR_CATALOGS.get(gearPath);
   const category = catalog && (gearMatch[2] || Object.keys(catalog.categories)[0]);
   const isGear = catalog && Object.hasOwn(catalog.categories, category);
-  const isSpecifications = path === "/specifications" || path === ARMOR_ENCHANT_PATH || path === TALENTS_PATH
-    || enchantPage !== undefined || progressionPage !== undefined;
   const textGuide = path.match(/^\/guides\/(forpost|dream-amulet|condemned-island|daily-quests|food)$/)?.[1];
-  let activeSection = path;
-  if (isProfessionSection) activeSection = "/professions";
-  else if (isSpecifications) activeSection = "/specifications";
-  else if (isGear) activeSection = gearPath;
-  else if (path === "/guides/minotaur-labyrinth" || textGuide) activeSection = "/guides";
-  for (const link of siteLinks) {
-    const linkPath = link.hash.slice(1);
-    if (linkPath === activeSection) link.setAttribute("aria-current", path === linkPath ? "page" : "location");
-    else link.removeAttribute("aria-current");
-  }
-
   window.scrollTo({ top: 0, behavior: "instant" });
   try {
     if (path === "/") {
       document.title = "База знаний BSFG";
-      app.replaceChildren(cloneTemplate("#home-template"));
+      uxHome();
     } else if (path === "/news") {
       app.replaceChildren(cloneTemplate("#loading-template"));
       const data = await loadJson("data/news.json");
@@ -2252,22 +2301,19 @@ async function route() {
       document.title = "Страница не найдена — База знаний BSFG";
       showError("Такой страницы нет в базе.");
     }
+    uxPage(path);
   } catch (error) {
     if (version !== routeVersion) return;
     showError("Данные страницы не загрузились: " + error.message);
   }
   app.focus({ preventScroll: true });
-  headerSearch.hidden = !app.querySelector(PAGE_SEARCH);
   const disclosures = viewState(path).disclosures;
   const details = [...app.querySelectorAll("details")];
-  if (Array.isArray(disclosures) && disclosures.length === details.length) {
+  if (!location.hash.includes("?") && path !== "/collections" && Array.isArray(disclosures) && disclosures.length === details.length) {
     details.forEach((details, index) => { details.open = Boolean(disclosures[index]); });
   }
-  renderedPath = path;
+  renderedPath = location.hash.includes("?") ? location.hash.slice(1) : path;
   requestAnimationFrame(() => {
     if (version === routeVersion) window.scrollTo({top: savedScroll, behavior: "instant"});
   });
 }
-
-addEventListener("hashchange", route);
-route();

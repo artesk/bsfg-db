@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="База знаний BSFG о профессиях, умениях, характеристиках и бижутерии пит-боссов. Гайды по игре.">
   <title>База знаний BSFG</title>
-  <link rel="stylesheet" href="assets/styles.css?v=home-no-stream">
+  <link rel="stylesheet" href="assets/styles.css?v=compact-search-1">
+  <link rel="stylesheet" href="assets/ux.css?v=compact-search-1">
 </head>
 <body>
   <header class="site-header">
@@ -14,20 +15,9 @@
       <span><strong>BSFG</strong><small>база знаний</small></span>
     </a>
     <div class="header-actions">
-      <button id="header-search" class="header-search" type="button" aria-label="Перейти к поиску на странице" hidden>
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg>
-      </button>
       <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Разделы <span aria-hidden="true">☰</span></button>
     </div>
     <nav id="site-nav" class="site-nav" aria-label="Разделы сайта">
-      <a href="#/news">Что нового</a>
-      <a href="#/professions">Профессии</a>
-      <a href="#/specifications">Характеристики</a>
-      <a href="#/collections">Коллекции</a>
-      <a href="#/items/equipment">Экипировка</a>
-      <a href="#/items/weapons">Оружие</a>
-      <a href="#/items/pit-boss-jewelry">Бижутерия Пит-боссов</a>
-      <a href="#/guides">Гайды</a>
       <details class="nav-maps">
         <summary>Карта <span aria-hidden="true">⌄</span></summary>
         <div class="nav-map-links">
@@ -45,88 +35,13 @@
       <p>Неофициальная база знаний BSFG. Данные собираются и обновляются сообществом.</p>
       <a href="https://github.com/artesk/bsfg-db" target="_blank" rel="noopener noreferrer">Публичный репозиторий на GitHub ↗</a>
     </div>
-    <p class="footer-support">Поддержать автора проекта можно игровой почтой на ник <strong>сГУСЬщенка</strong> :)</p>
+    <p class="footer-support">Поддержать автора проекта можно игровой почтой на ник <strong>Снегодяй</strong> :)</p>
   </footer>
 
   <template id="loading-template">
     <section class="loading-state" role="status">
       <div class="loader"></div><p>Загружаю страницу…</p>
     </section>
-  </template>
-
-  <template id="home-template">
-    <article class="home-page">
-      <header class="home-hero">
-        <div class="home-hero-content">
-          <h1>База знаний BSFG</h1>
-          <p class="hero-copy">Справочник по Battles for Glory</p>
-          <a class="home-map-action" href="#/map">Открыть карту мира</a>
-          <p class="home-map-description">Боссы, города, аванпосты и ресурсы</p>
-        </div>
-        <img class="home-hero-map" src="assets/map/home-worldmap.jpg" alt="">
-      </header>
-      <div class="home-content">
-        <nav class="home-directory" aria-labelledby="home-directory-heading">
-          <h2 id="home-directory-heading">Разделы справочника</h2>
-          <div class="home-directory-grid">
-            <a class="directory-link home-link" href="#/professions">
-              <div>
-                <h3>Профессии</h3>
-                <p>Каталог по фракциям и классам с описаниями, умениями и ветками развития.</p>
-              </div>
-            </a>
-            <a class="directory-link home-link" href="#/specifications">
-              <div>
-                <h3>Характеристики</h3>
-                <p>Заточка, свойства экипировки, знамёна, реликвии и военная служба.</p>
-              </div>
-            </a>
-            <a class="directory-link home-link" href="#/items/equipment">
-              <div>
-                <h3>Экипировка</h3>
-                <p>Комплекты брони, украшения, щиты и другие предметы по рангам.</p>
-              </div>
-            </a>
-            <a class="directory-link home-link" href="#/collections">
-              <div>
-                <h3>Коллекции</h3>
-                <p>Состав, бонусы и поиск коллекций по нужной характеристике.</p>
-              </div>
-            </a>
-            <a class="directory-link home-link" href="#/items/weapons">
-              <div>
-                <h3>Оружие</h3>
-                <p>Характеристики, эффекты и рецепты оружия по типам и рангам.</p>
-              </div>
-            </a>
-            <a class="directory-link home-link" href="#/items/pit-boss-jewelry">
-              <div>
-                <h3>Бижутерия Пит-боссов</h3>
-                <p>Украшения по боссам, рангам и качеству.</p>
-              </div>
-            </a>
-            <a class="directory-link home-link" href="#/guides">
-              <div>
-                <h3>Гайды</h3>
-                <p>Руководства по строительству, игровым механикам и подземельям.</p>
-              </div>
-            </a>
-            <a class="directory-link home-link" href="#/map-v2">
-              <div>
-                <h3>Интерактивная карта 2.0</h3>
-                <p>Новая интерактивная карта мира BSFG.</p>
-              </div>
-            </a>
-            <a class="directory-link home-link" href="#/news">
-              <div>
-                <h3>Что нового</h3>
-                <p>Обновления базы и значимые изменения функциональности сайта.</p>
-              </div>
-            </a>
-          </div>
-        </nav>
-      </div>
-    </article>
   </template>
 
   <template id="news-template">
@@ -400,6 +315,10 @@
               <h3>Свойства экипировки</h3>
               <p>Значения свойств по уровням с поиском по названию и эффекту.</p>
             </a>
+            <a class="directory-link specifications-link specifications-link-text" href="#/specifications/grandmaster-skill">
+              <h3>Навык грандмастера</h3>
+              <p>Здоровье и боевой дух на уровнях 1–28, доступ к экипировке LEG.</p>
+            </a>
           </div>
         </section>
         <section class="specifications-group" aria-labelledby="specifications-collectibles">
@@ -449,6 +368,31 @@
               <img src="assets/icons/specifications/military-service.webp" width="44" height="44" alt="">
               <h3>Награды и медали за военную службу</h3>
               <p>Калькулятор лычек и таблицы эффектов по уровням.</p>
+            </a>
+            <a class="directory-link specifications-link specifications-link-text" href="#/specifications/military-tokens">
+              <h3>Жетоны за военную службу</h3>
+              <p>Четыре жетона и их бонусы на уровнях 1–20.</p>
+            </a>
+          </div>
+        </section>
+        <section class="specifications-group" aria-labelledby="specifications-bonuses">
+          <h2 id="specifications-bonuses">Расовые, рейтинговые и недельные бонусы</h2>
+          <div class="specifications-grid">
+            <a class="directory-link specifications-link specifications-link-text" href="#/specifications/race-bonuses">
+              <h3>Бонусы рас</h3>
+              <p>Пассивные эффекты и условия расовых усилений.</p>
+            </a>
+            <a class="directory-link specifications-link specifications-link-text" href="#/specifications/heroism">
+              <h3>Геройство</h3>
+              <p>Защита от потери вещей и другие эффекты статуса «Элита».</p>
+            </a>
+            <a class="directory-link specifications-link specifications-link-text" href="#/specifications/rankings">
+              <h3>Рейтинги</h3>
+              <p>Бонусы за места в абсолютном рейтинге, рейтинге гильдий и на Олимпиаде.</p>
+            </a>
+            <a class="directory-link specifications-link specifications-link-text" href="#/specifications/weekly-bonuses">
+              <h3>Бонусы недель</h3>
+              <p>Эффекты шести недель для охоты, заданий, гильдий и осад.</p>
             </a>
           </div>
         </section>
@@ -553,7 +497,7 @@
       <div id="progression-calculator"></div>
       <section aria-labelledby="progression-table-heading">
         <h2 id="progression-table-heading" class="enchant-title">Таблица эффектов</h2>
-        <div class="progression-toolbar">
+        <div id="progression-toolbar" class="progression-toolbar">
           <label id="progression-kind-field" class="progression-field" hidden>
             <span>Вид трофея</span>
             <select id="progression-kind"></select>
@@ -718,6 +662,7 @@
   </template>
 
   <script src="assets/map.js?v=map-expedition" defer></script>
-  <script src="assets/app.js?v=home-no-stream" defer></script>
+  <script src="assets/app.js?v=compact-search-1" defer></script>
+  <script src="assets/ux.js?v=compact-search-1" defer></script>
 </body>
 </html>
